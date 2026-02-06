@@ -1,0 +1,45 @@
+=== TEST INSTRUCTIONS ===
+
+Run the program and test these:
+
+TEST 1 - Add Book:
+1. Choose option 1
+2. Enter: 101 (ID)
+3. Enter: Harry Potter (title)
+4. Enter: J.K. Rowling (author)
+5. Should say: "Added!"
+
+TEST 2 - Add User:
+1. Choose option 2
+2. Enter: U01 (ID)
+3. Enter: John (name)
+4. Should say: "Added!"
+
+TEST 3 - Borrow Book:
+1. Choose option 5
+2. Enter: U01 (user)
+3. Enter: 101 (book)
+4. Should say: "Borrowed!"
+
+TEST 4 - Try Borrow Same Book Again:
+1. Choose option 5
+2. Enter: U01 (user)
+3. Enter: 101 (book)
+4. Should say: "Already borrowed!"
+
+TEST 5 - Return Book:
+1. Choose option 6
+2. Enter: U01 (user)
+3. Enter: 101 (book)
+4. Should say: "Returned!"
+
+TEST 6 - Show All Books:
+1. Choose option 3
+2. Should show book 101 as "Available"
+
+TEST 7 - Search Book:
+1. Choose option 7
+2. Enter: Harry
+3. Should show Harry Potter book
+
+All tests should work IF no line of code is missing!!

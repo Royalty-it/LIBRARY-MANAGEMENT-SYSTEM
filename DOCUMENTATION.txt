@@ -1,0 +1,227 @@
+    Complete Documentation
+STEPHEN ALUMASA
+06/02/2026
+BSCIT-05-0054/2025
+
+PART 1: WHAT THIS PROGRAM DOES
+
+This Library Management System  helps manage:
+- Books in a library
+- Library users
+- Borrowing and returning books
+
+FEATURES INCLUDED:
+✓ Add new books to library
+✓ Register new users
+✓ Borrow books
+✓ Return books
+✓ Search for books
+✓ View all books/users
+✓ View available books only
+✓ See library status
+
+PART 2: HOW TO COMPILE AND RUN
+
+METHOD 1: ON WINDOWS
+--------------------
+1. Open Notepad
+2. Copy ALL code from library.cpp
+3. Save as "library.cpp" on Desktop
+4. Open Command Prompt
+5. Type: cd Desktop
+6. Type: g++ library.cpp -o library.exe
+7. Type: library.exe
+
+METHOD 2: ON MAC/LINUX
+----------------------
+1. Open Text Editor
+2. Copy ALL code from library.cpp
+3. Save as "library.cpp" on Desktop
+4. Open Terminal
+5. Type: cd Desktop
+6. Type: g++ library.cpp -o library
+7. Type: ./library
+
+METHOD 3: ONLINE COMPILER (EASIEST)
+-----------------------------------
+1. Go to any C++ online compiler (C++ shell)
+2. Delete existing code
+3. Paste ALL code from library.cpp
+4. Click "Run" button
+
+PART 3: HOW TO USE THE PROGRAM
+
+When you run the program, you see a menu.
+
+STEP-BY-STEP EXAMPLE:
+1. Choose 1 (Add new book)
+   - Enter: B001 (Book ID)
+   - Enter: Hekaya za Abunwasi (Title)
+   - Enter: Almasi (Author)
+
+2. Choose 4 (Register new user)
+   - Enter: U001 (User ID)
+   - Enter: Johnte (Name)
+
+3. Choose 6 (Borrow a book)
+   - Enter: U001 (User ID)
+   - Enter: B001 (Book ID)
+
+4. Choose 3 (Show available books)
+   - Should show 0 available (since book is borrowed)
+
+5. Choose 7 (Return a book)
+   - Enter: U001 (User ID)
+   - Enter: B001 (Book ID)
+
+6. Choose 9 (Show library status)
+   - Shows total books, available books, users, etc.
+
+
+PART 4: TEST INSTRUCTIONS
+
+
+TEST 1: ADD BOOKS
+-----------------
+1. Run program
+2. Choose option 1
+3. Add these books:
+   - ID: 101, Title: The Hobbit, Author: Tolkien
+   - ID: 102, Title: 1984, Author: Orwell
+   - ID: 103, Title: The Great Gatsby, Author: Fitzgerald
+4. Choose option 2 to see all books
+it Should show 3 books, all "Available"
+
+TEST 2: REGISTER USERS
+1. Choose option 4
+2. Add these users:
+   - ID: U01, Name: Mose
+   - ID: U02, Name: Stevo
+3. Choose option 5 to see all users
+it Should show 2 users, both with 0 books
+
+TEST 3: BORROW BOOKS (POSITIVE TEST)
+
+1. Choose option 6
+2. Enter: U01 (user), 101 (book)
+   ✓ Should say "Success: Book borrowed!"
+3. Choose option 3 (available books)
+   ✓ Should show only 2 books available
+4. Choose option 5 (all users)
+   ✓ Should show Mose has 1 book
+
+TEST 4: BORROW SAME BOOK (NEGATIVE TEST)
+
+1. Choose option 6 again
+2. Enter: U02 (user), 101 (same book)
+   ✓ Should say "Error: Book is already borrowed!"
+   ✓ This tests error handling
+
+TEST 5: RETURN BOOK
+
+1. Choose option 7
+2. Enter: U01 (user), 101 (book)
+   ✓ Should say "Success: Book returned!"
+3. Choose option 3 (available books)
+   ✓ Should show 3 books available again
+
+TEST 6: RETURN UNBORROWED BOOK (NEGATIVE TEST)
+1. Choose option 7
+2. Enter: U01 (user), 103 (book not borrowed)
+   ✓ Should say "Error: Book was not borrowed!"
+   ✓ Tests error handling
+
+TEST 7: SEARCH FOR BOOK
+-----------------------
+1. Choose option 8
+2. Choose 2 (search by title)
+3. Enter: Hobbit
+   ✓ Should find "The Hobbit"
+4. Choose option 8 again
+5. Choose 1 (search by ID)
+6. Enter: 102
+   ✓ Should find "1984"
+
+TEST 8: LIBRARY STATUS
+1. Choose option 9
+   ✓ Should show:
+     Total books: 3
+     Available books: 3 (if all returned)
+     Registered users: 2
+
+
+PART 5: DESIGN EXPLANATION (FOR BEGINNERS)
+
+Why i used these particular design choices::
+
+1. THREE SIMPLE CLASSES:
+   - Book: Represents one book
+   - User: Represents one library user
+   - Library: Manages everything
+
+   This is good OOP because:
+   - Each class has one job
+   - Real-world objects become code objects
+
+2. USING INT INSTEAD OF BOOL:
+   - In Book class: isAvailable (int,)
+   - 1 = book is available
+   - 0 = book is borrowed
+   - Reason: Easier to understand numbers
+
+3. SIMPLE ARRAYS (NOT VECTORS):
+   - Book* books[50] - Holds up to 50 books
+   - User* users[30] - Holds up to 30 users
+   - Reason: Arrays are simpler than vectors for beginners
+
+4. ALL CODE IN ONE FILE:
+   - Everything in library.cpp
+   - Reason: Easy to compile, no multiple files
+   - Good for small projects
+
+5. POINTERS FOR OBJECTS:
+   - Using Book* and User* pointers
+   - Reason: Allows dynamic creation of objects
+   - findBook() returns pointer or NULL
+
+6. MENU-DRIVEN INTERFACE:
+   - Simple numbers 0-9
+   - Clear prompts for input
+   - Shows success/error messages
+
+7. ERROR HANDLING:
+   - Checks if book/user exists
+   - Checks if book is available before borrowing
+   - Checks if book was borrowed before returning
+   - Gives clear error messages
+
+8. HELPER FUNCTIONS:
+   - findBook() and findUser() are private
+   - Only Library class can use them
+   - This is encapsulation (hiding internal details)
+
+PART 6: OOP CONCEPTS USED
+1. CLASSES AND OBJECTS:
+   - Book class → Book objects (real books)
+   - User class → User objects (real users)
+   - Library class → Library object (manages everything)
+
+2. ENCAPSULATION:
+   - Library keeps arrays private
+   - Users can only access through public methods
+   - Protects data from being changed directly
+
+3. CONSTRUCTORS:
+   - Book(): Sets up new book with available=1
+   - User(): Sets up new user with 0 books
+   - Library(): Sets counters to 0
+
+4. FUNCTIONS INSIDE CLASSES:
+   - Each does specific task
+   - addNewBook(), borrowBook(), etc.
+   - Organized by what they do
+
+5. USING POINTERS:
+   - For managing objects in arrays
+   - For returning search results
+   - Basic memory management
